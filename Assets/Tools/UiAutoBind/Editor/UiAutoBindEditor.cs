@@ -100,7 +100,7 @@ namespace Oeccsy.UiAutoBind
 
             foreach (Transform tempTransform in transforms)
             {
-                if (tempTransform.name == name)
+                if (string.Equals(tempTransform.name, name, StringComparison.OrdinalIgnoreCase))
                 {
                     return tempTransform.GetComponent(type);
                 }
