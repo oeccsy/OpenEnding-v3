@@ -7,7 +7,7 @@ namespace Oeccsy.BleLab
     /// <summary>
     /// BleLab 화면의 색과 버튼 상태별 모양을 모아 두는 곳.
     /// </summary>
-    internal static class LabStyle
+    internal static class BleLabStyle
     {
         public static readonly Color Ink = new Color32(0x25, 0x30, 0x27, 0xFF);
         public static readonly Color Muted = new Color32(0x5C, 0x68, 0x59, 0xFF);

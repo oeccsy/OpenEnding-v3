@@ -49,11 +49,11 @@ namespace Oeccsy.BleLab
         {
             if (isReadyById.Count == 0)
             {
-                deviceListText.text = $"<color=#{ColorUtility.ToHtmlStringRGB(LabStyle.Muted)}>연결된 기기 없음</color>";
+                deviceListText.text = $"<color=#{ColorUtility.ToHtmlStringRGB(BleLabStyle.Muted)}>연결된 기기 없음</color>";
                 return;
             }
 
-            string readyColor = ColorUtility.ToHtmlStringRGB(LabStyle.On);
+            string readyColor = ColorUtility.ToHtmlStringRGB(BleLabStyle.On);
             IEnumerable<string> entries = isReadyById.OrderBy(device => device.Key).Select(device => device.Value ? $"<color=#{readyColor}>ID {device.Key} 준비됨</color>" : $"ID {device.Key} 연결됨");
 
             deviceListText.text = string.Join(", ", entries);
@@ -61,26 +61,26 @@ namespace Oeccsy.BleLab
 
         public void SetConnection(LinkState state, int deviceCount)
         {
-            LabStyle.PaintLinkText(hostConnectionText, state, FindConnectionLabel(state, deviceCount));
-            LabStyle.PaintCloseButton(hostCloseButton, state == LinkState.Preparing || state == LinkState.Ready);
+            BleLabStyle.PaintLinkText(hostConnectionText, state, FindConnectionLabel(state, deviceCount));
+            BleLabStyle.PaintCloseButton(hostCloseButton, state == LinkState.Preparing || state == LinkState.Ready);
         }
 
         public void SetScanning(bool isScanning)
         {
-            LabStyle.PaintStartButton(hostScanStartButton, isScanning, "스캔 시작", "스캔 중");
-            LabStyle.PaintStopButton(hostScanStopButton, isScanning);
+            BleLabStyle.PaintStartButton(hostScanStartButton, isScanning, "스캔 시작", "스캔 중");
+            BleLabStyle.PaintStopButton(hostScanStopButton, isScanning);
         }
 
         public void SetSendable(bool isSendable)
         {
-            LabStyle.PaintSendButton(hostSend32ByteButton, isSendable);
-            LabStyle.PaintSendButton(hostSend4KbButton, isSendable);
-            LabStyle.PaintSendButton(hostSend64KbButton, isSendable);
+            BleLabStyle.PaintSendButton(hostSend32ByteButton, isSendable);
+            BleLabStyle.PaintSendButton(hostSend4KbButton, isSendable);
+            BleLabStyle.PaintSendButton(hostSend64KbButton, isSendable);
         }
 
         public void SetEcho(bool isOn)
         {
-            LabStyle.PaintEchoButton(hostEchoButton, hostEchoLabel, isOn);
+            BleLabStyle.PaintEchoButton(hostEchoButton, hostEchoLabel, isOn);
         }
 
         private static string FindConnectionLabel(LinkState state, int deviceCount)

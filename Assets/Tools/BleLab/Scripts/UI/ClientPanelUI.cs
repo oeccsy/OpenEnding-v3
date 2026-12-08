@@ -57,32 +57,32 @@ namespace Oeccsy.BleLab
         {
             clientIdMinusButton.interactable = isEditable;
             clientIdPlusButton.interactable = isEditable;
-            clientIdMinusButton.image.color = isEditable ? LabStyle.Secondary : LabStyle.DisabledFill;
-            clientIdPlusButton.image.color = isEditable ? LabStyle.Secondary : LabStyle.DisabledFill;
+            clientIdMinusButton.image.color = isEditable ? BleLabStyle.Secondary : BleLabStyle.DisabledFill;
+            clientIdPlusButton.image.color = isEditable ? BleLabStyle.Secondary : BleLabStyle.DisabledFill;
         }
 
         public void SetConnection(LinkState state)
         {
-            LabStyle.PaintLinkText(clientConnectionText, state, FindConnectionLabel(state));
-            LabStyle.PaintCloseButton(clientCloseButton, state == LinkState.Preparing || state == LinkState.Ready);
+            BleLabStyle.PaintLinkText(clientConnectionText, state, FindConnectionLabel(state));
+            BleLabStyle.PaintCloseButton(clientCloseButton, state == LinkState.Preparing || state == LinkState.Ready);
         }
 
         public void SetAdvertising(bool isAdvertising)
         {
-            LabStyle.PaintStartButton(clientAdvertiseStartButton, isAdvertising, "광고 시작", "광고 중");
-            LabStyle.PaintStopButton(clientAdvertiseStopButton, isAdvertising);
+            BleLabStyle.PaintStartButton(clientAdvertiseStartButton, isAdvertising, "광고 시작", "광고 중");
+            BleLabStyle.PaintStopButton(clientAdvertiseStopButton, isAdvertising);
         }
 
         public void SetSendable(bool isSendable)
         {
-            LabStyle.PaintSendButton(clientSend32ByteButton, isSendable);
-            LabStyle.PaintSendButton(clientSend4KbButton, isSendable);
-            LabStyle.PaintSendButton(clientSend64KbButton, isSendable);
+            BleLabStyle.PaintSendButton(clientSend32ByteButton, isSendable);
+            BleLabStyle.PaintSendButton(clientSend4KbButton, isSendable);
+            BleLabStyle.PaintSendButton(clientSend64KbButton, isSendable);
         }
 
         public void SetEcho(bool isOn)
         {
-            LabStyle.PaintEchoButton(clientEchoButton, clientEchoLabel, isOn);
+            BleLabStyle.PaintEchoButton(clientEchoButton, clientEchoLabel, isOn);
         }
 
         private static string FindConnectionLabel(LinkState state)

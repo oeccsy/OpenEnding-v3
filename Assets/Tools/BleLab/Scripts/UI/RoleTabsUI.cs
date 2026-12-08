@@ -16,26 +16,26 @@ namespace Oeccsy.BleLab
         [SerializeField] [UiBind] private TextMeshProUGUI hostTabLabel;
         [SerializeField] [UiBind] private TextMeshProUGUI clientTabLabel;
 
-        public event Action<LabRole> RoleSelected;
+        public event Action<BleLabRole> RoleSelected;
 
         private void Awake()
         {
-            hostTabButton.onClick.AddListener(() => Select(LabRole.Host));
-            clientTabButton.onClick.AddListener(() => Select(LabRole.Client));
+            hostTabButton.onClick.AddListener(() => Select(BleLabRole.Host));
+            clientTabButton.onClick.AddListener(() => Select(BleLabRole.Client));
         }
 
-        public void Select(LabRole role)
+        public void Select(BleLabRole role)
         {
-            PaintTab(hostTabButton, hostTabLabel, role == LabRole.Host);
-            PaintTab(clientTabButton, clientTabLabel, role == LabRole.Client);
+            PaintTab(hostTabButton, hostTabLabel, role == BleLabRole.Host);
+            PaintTab(clientTabButton, clientTabLabel, role == BleLabRole.Client);
 
             RoleSelected?.Invoke(role);
         }
 
         private static void PaintTab(Button button, TextMeshProUGUI label, bool isSelected)
         {
-            button.image.color = isSelected ? LabStyle.Ink : LabStyle.Clear;
-            label.color = isSelected ? Color.white : LabStyle.Muted;
+            button.image.color = isSelected ? BleLabStyle.Ink : BleLabStyle.Clear;
+            label.color = isSelected ? Color.white : BleLabStyle.Muted;
         }
     }
 }

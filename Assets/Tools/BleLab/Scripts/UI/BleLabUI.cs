@@ -26,7 +26,7 @@ namespace Oeccsy.BleLab
             ApplySafeArea();
 
             roleTabs.RoleSelected += ShowRolePanel;
-            roleTabs.Select(LabRole.Host);
+            roleTabs.Select(BleLabRole.Host);
         }
 
         private void OnDestroy()
@@ -34,10 +34,10 @@ namespace Oeccsy.BleLab
             roleTabs.RoleSelected -= ShowRolePanel;
         }
 
-        private void ShowRolePanel(LabRole role)
+        private void ShowRolePanel(BleLabRole role)
         {
-            hostPanel.gameObject.SetActive(role == LabRole.Host);
-            clientPanel.gameObject.SetActive(role == LabRole.Client);
+            hostPanel.gameObject.SetActive(role == BleLabRole.Host);
+            clientPanel.gameObject.SetActive(role == BleLabRole.Client);
         }
 
         // 노치와 제스처 바를 뺀 영역에 맞춘다

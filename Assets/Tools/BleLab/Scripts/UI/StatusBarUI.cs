@@ -33,13 +33,13 @@ namespace Oeccsy.BleLab
             PaintStatus(permissionStatusDot, permissionStatusText, isPermissionGranted, isPermissionGranted ? "권한 허용" : "권한 미허용");
 
             permissionButton.interactable = !isPermissionGranted;
-            permissionButton.image.color = isPermissionGranted ? LabStyle.DisabledFill : LabStyle.Ink;
-            permissionButton.GetComponentInChildren<TextMeshProUGUI>(true).color = isPermissionGranted ? LabStyle.DisabledText : Color.white;
+            permissionButton.image.color = isPermissionGranted ? BleLabStyle.DisabledFill : BleLabStyle.Ink;
+            permissionButton.GetComponentInChildren<TextMeshProUGUI>(true).color = isPermissionGranted ? BleLabStyle.DisabledText : Color.white;
         }
 
         private static void PaintStatus(Image dot, TextMeshProUGUI text, bool isOn, string label)
         {
-            Color color = isOn ? LabStyle.On : LabStyle.Off;
+            Color color = isOn ? BleLabStyle.On : BleLabStyle.Off;
 
             dot.color = color;
             text.color = color;

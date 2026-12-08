@@ -31,12 +31,12 @@ namespace Oeccsy.BleLab
 
         public void AddErrorLog(string message)
         {
-            AppendLine($"<color=#{ColorUtility.ToHtmlStringRGB(LabStyle.LogError)}>{message}</color>");
+            AppendLine($"<color=#{ColorUtility.ToHtmlStringRGB(BleLabStyle.LogError)}>{message}</color>");
         }
 
         private void AppendLine(string body)
         {
-            string time = $"<color=#{ColorUtility.ToHtmlStringRGB(LabStyle.LogTime)}>{DateTime.Now:HH:mm:ss.fff}</color>";
+            string time = $"<color=#{ColorUtility.ToHtmlStringRGB(BleLabStyle.LogTime)}>{DateTime.Now:HH:mm:ss.fff}</color>";
             lines.Enqueue($"{time}  {body}");
 
             while (lines.Count > MaxLines)
