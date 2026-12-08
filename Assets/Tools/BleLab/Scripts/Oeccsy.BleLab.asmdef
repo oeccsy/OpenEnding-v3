@@ -1,7 +1,13 @@
 {
     "name": "Oeccsy.BleLab",
     "rootNamespace": "Oeccsy.BleLab",
-    "references": [],
+    "references": [
+        "Oeccsy.Connection",
+        "Oeccsy.UiAutoBind",
+        "Unity.TextMeshPro",
+        "Unity.InputSystem",
+        "UnityEngine.UI"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
