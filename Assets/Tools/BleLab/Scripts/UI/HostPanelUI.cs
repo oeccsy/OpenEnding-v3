@@ -65,9 +65,9 @@ namespace Oeccsy.BleLab
             BleLabStyle.PaintCloseButton(hostCloseButton, state == LinkState.Preparing || state == LinkState.Ready);
         }
 
-        public void SetScanning(bool isScanning)
+        public void SetScanButtons(bool isScanning)
         {
-            BleLabStyle.PaintStartButton(hostScanStartButton, isScanning, "스캔 시작", "스캔 중");
+            BleLabStyle.PaintStartButton(hostScanStartButton, isScanning, true, "스캔 시작", "스캔 중");
             BleLabStyle.PaintStopButton(hostScanStopButton, isScanning);
         }
 

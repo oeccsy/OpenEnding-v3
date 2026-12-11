@@ -157,7 +157,7 @@ namespace Oeccsy.BleLab
         {
             panel.SetDevices(isReadyById);
             panel.SetConnection(EvaluateLinkState(), isReadyById.Count);
-            panel.SetScanning(isScanning);
+            panel.SetScanButtons(isScanning);
             panel.SetSendable(isReadyById.ContainsValue(true));
             panel.SetEcho(isEchoOn);
         }

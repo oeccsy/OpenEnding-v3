@@ -48,6 +48,7 @@ namespace Oeccsy.BleLab
         public void OnHostConnected()
         {
             isConnected = true;
+            isAdvertising = false;
             log("연결 : 호스트");
             RefreshPanel();
         }
@@ -165,7 +166,7 @@ namespace Oeccsy.BleLab
             panel.SetClientId(clientId);
             panel.SetClientIdEditable(!isAdvertising && !isConnected);
             panel.SetConnection(EvaluateLinkState());
-            panel.SetAdvertising(isAdvertising);
+            panel.SetAdvertiseButtons(isAdvertising, isConnected);
             panel.SetSendable(isReady);
             panel.SetEcho(isEchoOn);
         }

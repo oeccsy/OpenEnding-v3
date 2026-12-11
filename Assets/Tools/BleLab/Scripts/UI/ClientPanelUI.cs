@@ -67,9 +67,9 @@ namespace Oeccsy.BleLab
             BleLabStyle.PaintCloseButton(clientCloseButton, state == LinkState.Preparing || state == LinkState.Ready);
         }
 
-        public void SetAdvertising(bool isAdvertising)
+        public void SetAdvertiseButtons(bool isAdvertising, bool isConnected)
         {
-            BleLabStyle.PaintStartButton(clientAdvertiseStartButton, isAdvertising, "광고 시작", "광고 중");
+            BleLabStyle.PaintStartButton(clientAdvertiseStartButton, isAdvertising, !isConnected, "광고 시작", "광고 중");
             BleLabStyle.PaintStopButton(clientAdvertiseStopButton, isAdvertising);
         }
 

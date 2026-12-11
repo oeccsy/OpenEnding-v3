@@ -26,13 +26,19 @@ namespace Oeccsy.BleLab
         public static readonly Color LogError = new Color32(0xFF, 0xB8, 0xA4, 0xFF);
         public static readonly Color Clear = new Color(1f, 1f, 1f, 0f);
 
-        public static void PaintStartButton(Button button, bool isRunning, string idleLabel, string runningLabel)
+        public static void PaintStartButton(Button button, bool isRunning, bool isEnabled, string idleLabel, string runningLabel)
         {
-            button.interactable = !isRunning;
+            button.interactable = !isRunning && isEnabled;
 
             if (isRunning)
             {
                 PaintButton(button, OnFill, On, runningLabel);
+                return;
+            }
+
+            if (!isEnabled)
+            {
+                PaintButton(button, DisabledFill, DisabledText, idleLabel);
                 return;
             }
 
