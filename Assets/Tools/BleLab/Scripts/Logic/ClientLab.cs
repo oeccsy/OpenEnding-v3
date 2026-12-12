@@ -68,6 +68,12 @@ namespace Oeccsy.BleLab
             RefreshPanel();
         }
 
+        public void OnAdvertiseStarted()
+        {
+            isAdvertising = true;
+            RefreshPanel();
+        }
+
         public void OnAdvertiseFailed(int errorCode)
         {
             isAdvertising = false;

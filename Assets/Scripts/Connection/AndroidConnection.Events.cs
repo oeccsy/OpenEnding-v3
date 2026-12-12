@@ -11,6 +11,7 @@ namespace Oeccsy.Connection
 
         public event Action<int> ScanFailed;
         public event Action ScanTimeout;
+        public event Action AdvertiseStarted;
         public event Action<int> AdvertiseFailed;
         public event Action AdvertiseTimeout;
 
@@ -45,6 +46,7 @@ namespace Oeccsy.Connection
 
             public void onScanFailed(int errorCode) => connection.PostToMain(() => connection.ScanFailed?.Invoke(errorCode));
             public void onScanTimeout() => connection.PostToMain(() => connection.ScanTimeout?.Invoke());
+            public void onAdvertiseStarted() => connection.PostToMain(() => connection.AdvertiseStarted?.Invoke());
             public void onAdvertiseFailed(int errorCode) => connection.PostToMain(() => connection.AdvertiseFailed?.Invoke(errorCode));
             public void onAdvertiseTimeout() => connection.PostToMain(() => connection.AdvertiseTimeout?.Invoke());
 

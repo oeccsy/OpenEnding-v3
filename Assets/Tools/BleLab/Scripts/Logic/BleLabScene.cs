@@ -57,6 +57,7 @@ namespace Oeccsy.BleLab
             connection.SendRecovered += OnSendRecovered;
             connection.ScanFailed += hostLab.OnScanFailed;
             connection.ScanTimeout += hostLab.OnScanTimeout;
+            connection.AdvertiseStarted += clientLab.OnAdvertiseStarted;
             connection.AdvertiseFailed += clientLab.OnAdvertiseFailed;
             connection.AdvertiseTimeout += clientLab.OnAdvertiseTimeout;
         }
@@ -71,6 +72,7 @@ namespace Oeccsy.BleLab
             connection.SendRecovered -= OnSendRecovered;
             connection.ScanFailed -= hostLab.OnScanFailed;
             connection.ScanTimeout -= hostLab.OnScanTimeout;
+            connection.AdvertiseStarted -= clientLab.OnAdvertiseStarted;
             connection.AdvertiseFailed -= clientLab.OnAdvertiseFailed;
             connection.AdvertiseTimeout -= clientLab.OnAdvertiseTimeout;
         }
